@@ -11,4 +11,16 @@ If you're just looking at this UML of the project it can seem very noisy, so I w
 
 # Presentation (UI)
 
-Our UI package is for classes that are strictly for handling I/O
+Our UI package is for classes that are for handling I/O and calling application services. Our CLI class handles I/O for us and calls `OrderController`. `OrderController` is the controller in MVC and is responsible for operating on business logic through our infrastructure classes and application classes. 
+
+# Application
+
+Our Application package is for classes that operate and call on business logic dictated by the user's inputs. Having these be separate from domain classes is very useful to us as we can develop and extend our system's features and capabilities without worrying about coupling with business logic.
+
+# Infrastructure
+
+Our infrastructure package is for classes that provide integration with external systems. In a larger scale system, these classes' purposes would be to allow our distributed services to communicate with each other.
+
+# Domain
+
+Our domain package is where we keep everything integral to the workings of our cafe POS system. It contains important value classes, factories for object creation and other important mechanisms for these classes to be able to function.
