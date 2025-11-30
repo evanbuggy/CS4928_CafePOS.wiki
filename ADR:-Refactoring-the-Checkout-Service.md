@@ -27,6 +27,7 @@ The other challenge is `PricingService`. This class and its components were prov
 # The Solution
 
 <img width="1050" height="981" alt="adr" src="https://github.com/user-attachments/assets/aaf8b8f0-687c-41db-a1ea-e6df3500dca8" />
+
 This rough diagram was a concept for how we were to go about the challenge. The user should be able to define the pricing policies and then when they go to pay for the order, they can choose what method of payment to use. Once a user chooses their payment, a new `OrderCheckoutService` object is created in `OrderService` to print the receipt. The defined pricing policies create a `PricingService` object in an `OrderController` which is used as an argument in `OrderService` and is passed as an argument to `OrderCheckoutService`. When a user pays, the receipt is also shown. `ReceiptPrinter` is passed from `OrderService` to `OrderCheckoutService` and then the receipt gets printed.
 
 # Conclusion
